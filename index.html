@@ -1,111 +1,52 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>የሳንቲም ጌም</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 100vh;
-      padding: 20px;
-      text-align: center;
-    }
-    .header { width: 100%; }
-    .player-name { font-size: 14px; color: #94a3b8; margin-bottom: 6px; }
-    .score-box {
-      font-size: 44px;
-      font-weight: 800;
-      color: #facc15;
-      margin: 8px 0;
-    }
-    .energy-text { font-size: 15px; color: #cbd5e1; margin-bottom: 8px; }
-    .energy-bar {
-      width: 100%;
-      max-width: 300px;
-      height: 12px;
-      background: #334155;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0 auto;
-    }
-    .energy-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #22c55e, #4ade80);
-      transition: width 0.2s ease;
-    }
-    .tap-btn {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 6px solid #ca8a04;
-      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207);
-      box-shadow: 0 0 40px rgba(250, 204, 21, 0.35);
-      font-size: 76px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.08s ease;
-      margin: 20px 0;
-    }
-    .tap-btn:active { transform: scale(0.93); }
-    .ad-btn {
-      width: 100%;
-      max-width: 340px;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #2563eb, #3b82f6);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
-    }
-    .ad-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .status {
-      min-height: 22px;
-      font-size: 13px;
-      color: #94a3b8;
-      margin-top: 10px;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>የሳንቲም ጌም</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#0f172a,#1e293b);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100vh;padding:20px;text-align:center}
+.header{width:100%}.player-name{font-size:14px;color:#94a3b8;margin-bottom:6px}
+.score-box{font-size:44px;font-weight:800;color:#facc15;margin:8px 0}
+.energy-text{font-size:15px;color:#cbd5e1;margin-bottom:8px}
+.energy-bar{width:100%;max-width:300px;height:12px;background:#334155;border-radius:999px;overflow:hidden;margin:0 auto}
+.energy-bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .2s}
+.tap-btn{width:210px;height:210px;border-radius:50%;border:6px solid #ca8a04;background:radial-gradient(circle at 30% 30%,#fef08a,#eab308 65%,#a16207);box-shadow:0 0 40px rgba(250,204,21,.35);font-size:76px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .08s;margin:20px 0}
+.tap-btn:active{transform:scale(.93)}
+.ad-btn{width:100%;max-width:340px;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,.35)}
+.ad-btn:disabled{opacity:.6;cursor:not-allowed}
+.status{min-height:22px;font-size:13px;color:#94a3b8;margin-top:10px}
+</style>
 </head>
 <body>
-  <div class="header">
-    <div class="player-name" id="playerName">ሰላም ተጫዋች!</div>
-    <div class="score-box">🪙 <span id="score">0</span></div>
-    <div class="energy-text">⚡ ጉልበት: <span id="energy">50</span> / 50</div>
-    <div class="energy-bar">
-      <div class="energy-bar-fill" id="energyFill"></div>
-    </div>
-  </div>
-
-  <button class="tap-btn" id="tapBtn">🪙</button>
-
-  <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-    <button class="ad-btn" id="watchAdBtn">🎬 ማስታወቂያ ተመልከት (+50 🪙 እና ሙሉ ⚡)</button>
-    <div class="status" id="statusMsg"></div>
-  </div>
-
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-
-    const user = tg.initDataUnsafe?.user;
-    if (user) {
-      document.getElementById("playerName
-
+<div class="header">
+  <div class="player-name" id="playerName">ሰላም ተጫዋች!</div>
+  <div class="score-box">🪙 <span id="score">0</span></div>
+  <div class="energy-text">⚡ ጉልበት: <span id="energy">50</span> / 50</div>
+  <div class="energy-bar"><div class="energy-bar-fill" id="energyFill"></div></div>
+</div>
+<button class="tap-btn" id="tapBtn">🪙</button>
+<div style="width:100%;display:flex;flex-direction:column;align-items:center">
+  <button class="ad-btn" id="watchAdBtn">🎬 ማስታወቂያ ተመልከት (+50 🪙 እና ሙሉ ⚡)</button>
+  <div class="status" id="statusMsg"></div>
+</div>
+<script>
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+const user=tg.initDataUnsafe?.user;
+if(user)document.getElementById("playerName").textContent=`ሰላም ${user.first_name}!`;
+const AdController=window.Adsgram?window.Adsgram.init({blockId:"bot-68540"}):null;
+const MAX_ENERGY=50;
+let score=parseInt(localStorage.getItem("gem_score")||"0",10);
+let energy=parseInt(localStorage.getItem("gem_energy")||"50",10);
+const scoreEl=document.getElementById("score"),energyEl=document.getElementById("energy"),energyFill=document.getElementById("energyFill"),tapBtn=document.getElementById("tapBtn"),watchAdBtn=document.getElementById("watchAdBtn"),statusMsg=document.getElementById("statusMsg");
+function updateUI(){scoreEl.textContent=score;energyEl.textContent=energy;energyFill.style.width=`${(energy/MAX_ENERGY)*100}%`;localStorage.setItem("gem_score",score);localStorage.setItem("gem_energy",energy);}
+tapBtn.addEventListener("click",()=>{if(energy<=0){statusMsg.textContent="ጉልበትህ አልቋል! ማስታወቂያ አይተህ ሙላው።";return;}score++;energy--;statusMsg.textContent="";updateUI();if(tg.HapticFeedback)tg.HapticFeedback.impactOccurred("light");});
+setInterval(()=>{if(energy<MAX_ENERGY){energy++;updateUI();}},3000);
+watchAdBtn.addEventListener("click",()=>{if(!AdController){statusMsg.textContent="ማስታወቂያው አልተጫነም። ገጹን አድስ።";return;}watchAdBtn.disabled=true;statusMsg.textContent="ማስታወቂያ በመጫን ላይ...";AdController.show().then(()=>{score+=50;energy=MAX_ENERGY;updateUI();statusMsg.textContent="🎉 እንኳን ደስ አለህ! +50 ሳንቲም እና ሙሉ ጉልበት አግኝተሃል።";}).catch(()=>{statusMsg.textContent="ማስታወቂያው አልተጠናቀቀም ወይም አሁን አይገኝም። ትንሽ ቆይተህ ሞክር።";}).finally(()=>{watchAdBtn.disabled=false;});});
+updateUI();
+</script>
+</body>
+</html>
