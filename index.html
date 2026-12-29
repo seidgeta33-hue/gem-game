@@ -67,4 +67,45 @@
       padding: 16px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(90deg, #2
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    .ad-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status {
+      min-height: 22px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="player-name" id="playerName">ሰላም ተጫዋች!</div>
+    <div class="score-box">🪙 <span id="score">0</span></div>
+    <div class="energy-text">⚡ ጉልበት: <span id="energy">50</span> / 50</div>
+    <div class="energy-bar">
+      <div class="energy-bar-fill" id="energyFill"></div>
+    </div>
+  </div>
+
+  <button class="tap-btn" id="tapBtn">🪙</button>
+
+  <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+    <button class="ad-btn" id="watchAdBtn">🎬 ማስታወቂያ ተመልከት (+50 🪙 እና ሙሉ ⚡)</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+    if (user) {
+      document.getElementById("playerName
+
