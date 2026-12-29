@@ -30,7 +30,11 @@ body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg
 </div>
 <button class="tap-btn" id="tapBtn">🪙</button>
 <div style="width:100%;display:flex;flex-direction:column;align-items:center">
-  <button class="ad-btn" id="watchAdBtn">🎬 ማስታወቂያ ተመልከት (+50 🪙 እና ሙሉ ⚡)</button>
+  <button class="ad-btn" id="watchAdBtn">🎬 ማስታወቂያ ተመልከት (+50 🪙 እና ሙሉ ⚡)</button><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#cbd5e1;margin:8px 0;">
+  <input type="checkbox" id="adConsent" checked />
+  <span>ሽልማት ለማግኘት የAdsgram ማስታወቂያ እንዲታይ እስማማለሁ።</span>
+</label>
+
   <div class="status" id="statusMsg"></div>
 </div>
 <script>
